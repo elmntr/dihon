@@ -12,10 +12,11 @@ export interface Manga {
 export interface Chapter {
   id: string
   mangaId: string
+  sourceId: string
   title: string
   number: number
   volume?: number
-  uploadedAt?: Date
+  uploadedAt?: number
 }
 
 export interface Page {
@@ -25,6 +26,7 @@ export interface Page {
 
 export interface SearchResult {
   manga: Manga[]
+  total?: number
   hasNextPage: boolean
 }
 
