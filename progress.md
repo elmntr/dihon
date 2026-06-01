@@ -9,8 +9,8 @@
 
 ## Phase 2: Extension System
 - [x] Extension Loader
-- [ ] MangaDex Extension (POC)
-- [ ] Source Browser UI
+- [x] MangaDex Extension (POC)
+- [x] Source Browser UI
 
 ## Phase 3: Library & Database
 - [ ] SQLite Schema & Migrations

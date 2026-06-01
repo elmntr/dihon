@@ -1,11 +1,15 @@
 import { registry } from './registry'
-import { MangaDex } from '../../../extensions/mangadex/index'
 
 export async function loadBuiltinExtensions(): Promise<void> {
   console.log('Loading builtin extensions...')
-  
-  // Register MangaDex
-  registry.register(MangaDex)
-  
+
+  try {
+    // For the POC, we'll manually import the MangaDex extension
+    const MangaDex = await import('../../../extensions/mangadex/index')
+    registry.register(MangaDex.default)
+  } catch (error) {
+    console.error('Failed to load builtin extensions:', error)
+  }
+
   console.log(`Loaded ${registry.getAll().length} extensions`)
 }
