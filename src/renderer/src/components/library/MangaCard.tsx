@@ -6,10 +6,21 @@ interface MangaCardProps {
 }
 
 export function MangaCard({ manga, onClick }: MangaCardProps) {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onClick?.()
+    }
+  }
+
   return (
     <div 
-      className="group relative flex flex-col gap-2 cursor-pointer"
+      className="group relative flex flex-col gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded-md p-1"
       onClick={onClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${manga.title}`}
     >
       <div className="aspect-[2/3] w-full overflow-hidden rounded-md bg-zinc-900 border border-zinc-800 transition-transform group-hover:scale-[1.02]">
         {manga.cover ? (
