@@ -4,11 +4,11 @@
 - [x] Project Scaffolding
 - [x] Tailwind CSS Configuration
 - [x] Core Folder Structure
-- [ ] IPC Bridge Setup
-- [ ] MangaExtension Interface
+- [x] IPC Bridge Setup
+- [x] MangaExtension Interface
 
 ## Phase 2: Extension System
-- [ ] Extension Loader
+- [x] Extension Loader
 - [ ] MangaDex Extension (POC)
 - [ ] Source Browser UI
 
