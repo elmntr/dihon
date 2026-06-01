@@ -4,6 +4,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { initDb } from './db'
 import { setupIpcHandlers } from './ipc'
+import { loadBuiltinExtensions } from './extensions/loader'
 
 function createWindow(): void {
   // Create the browser window.
@@ -40,9 +41,12 @@ function createWindow(): void {
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   // Initialize database
   initDb()
+
+  // Load extensions
+  await loadBuiltinExtensions()
 
   // Set app user model id for windows
   electronApp.setAppUserModelId('com.electron')
